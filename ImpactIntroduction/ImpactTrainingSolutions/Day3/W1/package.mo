@@ -11,9 +11,9 @@ package W1
         parameter .Modelica.Units.SI.Mass mSugar(displayUnit = "g",min = mSugar_min,max = mSugar_max) = 0.11 "Mass of Sugar" annotation(Dialog(group = "Ingredients"));
         parameter .Modelica.Units.SI.Mass mSugar_min(displayUnit = "g",min = 0,max = mSugar_max) = 0 "Mass of Sugar" annotation(Dialog(tab = "Problem Statement",group = "Ingredients"));
         parameter .Modelica.Units.SI.Mass mSugar_max(displayUnit = "g",min = mSugar_min,max = 500) = 0.5 "Mass of Sugar" annotation(Dialog(tab = "Problem Statement",group = "Ingredients"));
-        parameter .Modelica.Units.SI.Temperature T_hoven(displayUnit = "degC",min = T_hoven_min,max = T_hoven_max) = 453.15 "Temperature of the hoven when baking" annotation(Dialog(group = "Baking process"));
-        parameter .Modelica.Units.SI.Temperature T_hoven_min(displayUnit = "degC",min = 420,max = T_hoven_max) = 423.15 "Temperature of the hoven when baking" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
-        parameter .Modelica.Units.SI.Temperature T_hoven_max(displayUnit = "degC",min = T_hoven_min,max = 525) = 523.15 "Temperature of the hoven when baking" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
+        parameter .Modelica.Units.SI.Temperature T_oven(displayUnit = "degC",min = T_oven_min,max = T_oven_max) = 453.15 "Temperature of the oven when baking" annotation(Dialog(group = "Baking process"));
+        parameter .Modelica.Units.SI.Temperature T_oven_min(displayUnit = "degC",min = 420,max = T_oven_max) = 423.15 "Temperature of the oven when baking" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
+        parameter .Modelica.Units.SI.Temperature T_oven_max(displayUnit = "degC",min = T_oven_min,max = 525) = 523.15 "Temperature of the oven when baking" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
         parameter .Modelica.Units.SI.Time t_baking(displayUnit = "min",min = t_baking_min,max = t_baking_max) = 1800 "Baking time" annotation(Dialog(group = "Baking process"));
         parameter .Modelica.Units.SI.Time t_baking_min(displayUnit = "min",min = 1500,max = t_baking_max) = 1500 "Baking time" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
         parameter .Modelica.Units.SI.Time t_baking_max(displayUnit = "min",min = t_baking_min,max = 3600) = 3600 "Baking time" annotation(Dialog(tab = "Problem Statement",group = "Baking process"));
@@ -40,7 +40,7 @@ package W1
         algorithm
             varSatNorm := (min(max(var,minValue),maxValue) - minValue) / (maxValue - minValue);
         end SatNorm;
-        parameter .Modelica.Units.SI.DimensionlessRatio T_hoven_sat = SatNorm(T_hoven,T_hoven_min,T_hoven_max);
+        parameter .Modelica.Units.SI.DimensionlessRatio T_oven_sat = SatNorm(T_oven,T_oven_min,T_oven_max);
         parameter .Modelica.Units.SI.DimensionlessRatio t_baking_sat = SatNorm(t_baking,t_baking_min,t_baking_max);
         parameter .Modelica.Units.SI.DimensionlessRatio nEggs_sat = SatNorm(nEggs,nEggs_min,nEggs_max);
         parameter .Modelica.Units.SI.DimensionlessRatio mFlour_sat = SatNorm(mFlour,mFlour_min,mFlour_max);
@@ -49,8 +49,8 @@ package W1
         parameter .Modelica.Units.SI.Time t_ideal = 2550 "Ideal baking time";
         parameter .Modelica.Units.SI.Temperature T_ideal = 450 "Ideal baking temperature";
     equation
-        height=hMin + (hMax - hMin) * (1 - T_hoven_sat) * nEggs_sat * (4 * t_baking_sat * (1 - t_baking_sat)) * (0.9 + (4 * mFlour_sat * (1 - mFlour_sat)) / 10);
-        cakeColor=if t_baking * T_hoven < 0.75 * t_ideal * T_ideal then raw else (if t_baking * T_hoven < 0.90 * t_ideal * T_ideal then fondant else (if t_baking * T_hoven < 1.05 * t_ideal * T_ideal then perfect else (if t_baking * T_hoven < 1.20 * t_ideal * T_ideal then dry else burned)));
+        height=hMin + (hMax - hMin) * (1 - T_oven_sat) * nEggs_sat * (4 * t_baking_sat * (1 - t_baking_sat)) * (0.9 + (4 * mFlour_sat * (1 - mFlour_sat)) / 10);
+        cakeColor=if t_baking * T_oven < 0.75 * t_ideal * T_ideal then raw else (if t_baking * T_oven < 0.90 * t_ideal * T_ideal then fondant else (if t_baking * T_oven < 1.05 * t_ideal * T_ideal then perfect else (if t_baking * T_oven < 1.20 * t_ideal * T_ideal then dry else burned)));
         level=SatNorm(height,hMin,hMax) * 100 - 20;
         if rawDough then
             .Modelica.Utilities.Streams.print("\n \n The dough looks good... when do you bake it?\n \n");
@@ -74,8 +74,8 @@ package W1
 <li>number of eggs,</li>
 <li>mass of flour,</li>
 <li>mass of sugar,</li>
-<li>time baking in the hoven</li>
-<li>temperature of the hoven</li>
+<li>time baking in the oven</li>
+<li>temperature of the oven</li>
 </ul>
 <p>These parameters can take values between their minimum and maximum values specified in the &quot;Problem statement&quot; tab of the parameter dialog.</p>
 <h4>Which are the metrics to observe?</h4>
@@ -103,7 +103,7 @@ The code is visible and the documentation is giving loads of insights. This is n
 <li>for the time baking: symmetric quadratic with high influence</li>
 <li>for the temperature: negative linear - the coolest the better.</li>
 </ul>
-<p>The color of the cake is function of the product of the temperature and the time in hoven.</p>
+<p>The color of the cake is function of the product of the temperature and the time in oven.</p>
 </html>"));
     end Cake;
 end W1;

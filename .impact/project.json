@@ -1,15 +1,15 @@
 {
-  "name": "Training",
-  "version": "1.0.0",
+  "name": "ModelonTraining",
+  "version": "1.0.1",
   "format": "1.0.0",
   "dependencies": [
     {
       "name": "Electrification",
-      "versionSpecifier": "2.2.0"
+      "versionSpecifier": "2.2.0+build.17"
     },
     {
       "name": "Modelon",
-      "versionSpecifier": "7.0.0"
+      "versionSpecifier": "7.0.0+build.30"
     },
     {
       "name": "Modelica",
@@ -17,7 +17,7 @@
     },
     {
       "name": "Hydraulics",
-      "versionSpecifier": "4.25.0"
+      "versionSpecifier": "4.25.0+build.15"
     }
   ],
   "content": [
